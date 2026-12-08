@@ -89,6 +89,11 @@ public class MD_blocks {
         MD_Storages.load();
         MD_Powers.load();
         MD_Payloads.load();
+        Block temporar = new MD_TemporaryUnitConstructor("MD_TemporaryUnitConstructor"){{
+            requirements(Category.effect,BuildVisibility.sandboxOnly,with());
+            buildTime = 3*60f;
+            size=3;
+        }};
         if (false) {
             Block test = new FluxCrafter("testBlock"){{
                 requirements(Category.crafting,BuildVisibility.sandboxOnly,with());

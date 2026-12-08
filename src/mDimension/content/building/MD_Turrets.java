@@ -15,6 +15,7 @@ import mDimension.entity.MultiSound;
 import mDimension.entity.bullet.*;
 import mDimension.entity.pattern.ShootBarrelRandom;
 import mDimension.entity.pattern.ShootSwing;
+import mDimension.util.MDPal;
 import mDimension.world.blocks.beam.MD_BeamTurret;
 import mDimension.world.blocks.MD_ConstraintItemTurret;
 import mDimension.world.blocks.MD_PayloadTurret;
@@ -64,7 +65,7 @@ public class MD_Turrets {
         //region turret
         ionize = new ContinuousTurret("ionize") {{
             requirements(Category.turret, ItemStack.with(MD_Items.germanium, 50, Items.silicon, 20, MD_Items.aluminium, 20));
-            //outlineColor = Pal.darkOutline;
+            outlineColor = MDPal.outlineTurret;
             researchCost = with(MD_Items.germanium, 50, Items.silicon, 20, MD_Items.aluminium, 20);
             shootType = new PointLaserBulletType() {{
                 beamEffect = MD_Fx.polyFacula(4, 3.2f, 0, 60f, c("d0d0ff"), 0.87f);
@@ -138,6 +139,7 @@ public class MD_Turrets {
         crack = new ItemTurret("crack"){{
             requirements(Category.turret, ItemStack.with(MD_Items.aluminium, 80, Items.silicon, 50));
             researchCost = with(MD_Items.aluminium, 20, Items.silicon, 10);
+            outlineColor = MDPal.outlineTurret2;
             ammo(
                     MD_Items.aluminium,
                     new CatapultBulletType(20*8/60f*1.5f,30){{
@@ -257,6 +259,7 @@ public class MD_Turrets {
         ejection = new ItemTurret("ejection"){{
             requirements(Category.turret, ItemStack.with(MD_Items.al_alloy,50,Items.silicon,50,Items.graphite,50));
             researchCostMultiplier = 0.5f;
+            outlineColor = MDPal.outlineTurret2;
             consumeLiquid(Liquids.nitrogen,6/60f);
             liquidCapacity = 40;
             //region ammo
@@ -385,6 +388,7 @@ public class MD_Turrets {
         }};
         rays = new PowerTurret("rays"){{
             requirements(Category.turret,with(Items.silicon,60,MD_Items.germanium,100,MD_Items.al_alloy,40));
+            outlineColor = MDPal.outlineTurret;
             shootType = new MD_ShrapnelBulletType(){{
                 setDefault(this);
                 shootEffect = Fx.none;
@@ -432,6 +436,7 @@ public class MD_Turrets {
         }};
         fracture = new ItemTurret("fracture") {{
             requirements(Category.turret, ItemStack.with(MD_Items.aluminium, 120, Items.silicon, 80,MD_Items.al_alloy, 80));
+            outlineColor = MDPal.outlineTurret;
             ammo(
                     MD_Items.aluminium, new BasicBulletType(7f, 10) {{
                         hitColor = backColor = frontColor = MD_Items.aluminium.color;
@@ -647,6 +652,7 @@ public class MD_Turrets {
         }};
         dawn = new ItemTurret("dawn"){{
             requirements(Category.turret,with(MD_Items.polymorphic_crystal,50, MD_Items.polymer,200, MD_Items.light_ceramic,150,Items.silicon,220));
+            outlineColor = MDPal.outlineTurret2;
             scaledHealth = 250;
             predictTarget = false;
             shootSound = Sounds.shootMissileLong;
@@ -778,6 +784,7 @@ public class MD_Turrets {
         }};
         fluffrain = new LiquidTurret("fluffrain"){{
             requirements(Category.turret,with(MD_Items.polymer,150,Items.silicon,200, MD_Items.al_alloy,200, MD_Items.ti_alloy,180));
+            outlineColor = MDPal.outlineTurret2;
             scaledHealth = 250;
             predictTarget = false;
             ammo(
@@ -885,7 +892,7 @@ public class MD_Turrets {
         polarization = new ItemTurret("polarization"){{
             requirements(Category.turret,with(MD_Items.plasma,80, MD_Items.al_alloy,200, MD_Items.polymer,150,Items.silicon,200));
             scaledHealth = 250;
-
+            outlineColor = MDPal.outlineTurret;
             ammo(
                     MD_Items.plasma,new BulletType(0,0){{
                         shootEffect = Fx.none;
@@ -1093,7 +1100,7 @@ public class MD_Turrets {
         grudge = new MD_ConstraintItemTurret("grudge"){{
             scaledHealth = 250f;
             squareSprite = false;
-            outlineColor = Pal.darkOutline;
+            outlineColor = MDPal.outlineTurret;
             unitSort = UnitSorts.strongest;
             loadingAmmoTime = 110;
             shutDownLoadingSpeedBoost = 2.2f;
@@ -1187,6 +1194,7 @@ public class MD_Turrets {
             limitRange();
         }};
         refraction = new MD_BeamTurret("refraction"){{
+            outlineColor = MDPal.outlineTurret;
             requirements(Category.turret,with(MD_Items.light_ceramic,220,MD_Items.germanium,350,MD_Items.ti_alloy,200,Items.silicon,300));
             scaledHealth = 250;
             enableDrawStatus = true;
@@ -1366,6 +1374,7 @@ public class MD_Turrets {
             scaledHealth = 440;
             squareSprite = false;
             unitSort = UnitSorts.strongest;
+            outlineColor = MDPal.outlineTurret;
             requirements(Category.turret,with(
                     MD_Items.ti_alloy,800,
                     MD_Items.polymer,1500,

@@ -12,6 +12,7 @@ import arc.util.Time;
 import arc.util.Tmp;
 import mDimension.ai.SeedingAI;
 import mDimension.ai.TransportAI;
+import mDimension.content.building.MD_blocks;
 import mDimension.entity.ability.AccelerateAbility;
 import mDimension.entity.ability.PatienceAbility;
 import mDimension.entity.ability.RepairBuildFieldAbility;
@@ -63,6 +64,7 @@ public class MD_UnitTypes {
     public static UnitType lumen,mist,floating;
     //coreUnit
     public static UnitType primitive;
+    public static UnitType edge;
 
     //?
     public static UnitType laborers,farmer,engineering_drone;
@@ -298,6 +300,7 @@ public class MD_UnitTypes {
                 shootX = -3.5f/4f;
                 hitSize = 18;
                 shootSoundVolume = 1f;
+                ejectEffect = Fx.casing3;
                 shootSound = Sounds.shootReign;
                 soundPitchMax = 1.1f;soundPitchMin = 0.85f;
                 shoot.shots = 1;
@@ -306,6 +309,7 @@ public class MD_UnitTypes {
                 targetInterval = 0;
                 targetSwitchInterval = 0;
                 inversion = true;
+
                 bullet = new BasicBulletType(12,25){{
                     setDefault(this);
                     width = 7f;
@@ -1403,6 +1407,68 @@ public class MD_UnitTypes {
             clipSize = 32*8f;
         }};
 
+        edge = new DepicilonUnitType("edge"){{
+            coreUnitDock = true;
+            isEnemy = false;
+            envDisabled = 0;
+            buildSpeed = 1f;
+
+            range = 8*20f;
+            faceTarget = true;
+            targetPriority = -1;
+            lowAltitude = true;
+            flying = true;
+            drag = 0.1f;
+            speed = 32f/7.5f;
+            rotateSpeed = 5f;
+            accel = 0.12f;
+            itemCapacity = 0;
+            health = 600;
+            armor = 3;
+            hitSize = 15f;
+
+            engineOffset = 6.5f;
+            engineSize = 3f;
+            trailLength = 8;
+            weapons.add(
+                    new GatlingWeapon(this.name+"-weapon"){{
+                        x = 7.2f;
+                        y = 0.2f;
+                        top = false;
+                        layerOffset=-0.2f;
+
+                        rotate = true;
+                        rotateSpeed = 6f;
+                        rotationLimit = 15f;
+                        shootCone = 20f;
+
+                        inclineRotation = -45f;
+                        reload = 60/20f;
+                        overheatSpeed = 0.025f;
+                        overheatDurationTime = 5*60f;
+                        recoilTravel = 1f;
+                        by = 1.6f;
+                        width = 1.5f;
+                        recoils = 3;
+                        shootY = 6f;
+                        shootX = -0.8f;
+                        shootWarmupSpeed = 1/60f;
+                        ejectEffect = Fx.casing1;
+                        shootSound = Sounds.shootAvert;
+                        bullet = new BasicBulletType(80*8/60f,12){{
+                            lifetime = 20*8f/speed;
+                            backColor = trailColor = hitColor = Color.valueOf("FFD37F");
+                            trailWidth = 1f;
+                            trailLength = 10;
+                            width = 4f;
+                            height = 8f;
+                            pierceArmor = true;
+                            buildingDamageMultiplier = 0.005f;
+                            setDefault(this);
+                        }};
+                    }}
+            );
+        }};
 
         laborers = new DepicilonUnitType("laborers"){{
             controller = u -> new TransportAI();

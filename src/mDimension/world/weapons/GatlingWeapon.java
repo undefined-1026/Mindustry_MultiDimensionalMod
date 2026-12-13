@@ -8,6 +8,10 @@ import arc.graphics.g2d.TextureRegion;
 import arc.math.Angles;
 import arc.math.Mathf;
 import arc.math.geom.Vec2;
+import arc.struct.FloatSeq;
+import arc.struct.IntSeq;
+import arc.struct.Seq;
+import arc.struct.Sort;
 import arc.util.Time;
 import arc.util.Tmp;
 import mindustry.Vars;
@@ -17,10 +21,12 @@ import mindustry.entities.Effect;
 import mindustry.entities.Mover;
 import mindustry.entities.Predict;
 import mindustry.entities.Sized;
+import mindustry.entities.part.DrawPart;
 import mindustry.entities.units.WeaponMount;
 import mindustry.gen.Entityc;
 import mindustry.gen.Sounds;
 import mindustry.gen.Unit;
+import mindustry.graphics.Drawf;
 import mindustry.graphics.Pal;
 import mindustry.type.Weapon;
 
@@ -290,6 +296,11 @@ public class GatlingWeapon extends Weapon {
         if(recoils > 0){
             if(mount.recoils == null) mount.recoils = new float[recoils];
         }
+        float z = Draw.z();
+        Draw.z(z + layerOffset);
+        if(top){
+            drawOutline(unit, mount);
+        }
         float
                 rotation = unit.rotation - 90,
                 realRecoil = Mathf.pow(mount.recoil, recoilPow) * recoil,
@@ -298,15 +309,27 @@ public class GatlingWeapon extends Weapon {
                 wy = unit.y + Angles.trnsy(rotation,x, y) + Angles.trnsy(weaponRotation, 0, -realRecoil),
                 tx = wx + Angles.trnsx(weaponRotation, bx, by),
                 ty = wy + Angles.trnsy(weaponRotation, bx, by);
-        float z = Draw.z();
+
+        float prev = Draw.xscl;
+        Draw.xscl *= -Mathf.sign(flipSprite);
+        Seq<Integer> sort = new Seq<>(recoils);
+        for (int i = 0; i < recoils; i++){
+            sort.add(i);
+        }
+        sort.sort((a,b)->
+                Float.compare(
+                        Mathf.sinDeg(Mathf.mod(mount.angle + (360f/recoils)*a,360f)),
+                        Mathf.sinDeg(Mathf.mod(mount.angle + (360f/recoils)*b,360f))
+                )
+        );
         float width = this.width/Mathf.cosDeg(inclineRotation);
-        for (int i = 0; i < recoils; i++) {
+        for (int i:sort) {
             float angle = Mathf.mod(mount.angle + (360f/recoils)*i,360f);
             var v = Tmp.v2.trns(weaponRotation+inclineRotation,width/2)
                     .scl(width/2 * Mathf.cosDeg(angle))
                     .add(tx,ty).add(Tmp.v3.trns(weaponRotation -90,mount.recoils[i] * recoilTravel));
-            float sin = Mathf.sinDeg(angle);;
-            Draw.z(z + sin*0.04f+0.05f);
+            float sin = Mathf.sinDeg(angle);
+            //Draw.z(z + (sin*0.05f-0.1f)+layerOffset);
             Draw.color(Color.white,Color.black,0.10f-sin * 0.09f);
             Draw.rect(barrel,v.x,v.y,weaponRotation);
             if(mount.overheat>0.01f) {
@@ -316,11 +339,66 @@ public class GatlingWeapon extends Weapon {
                 Draw.blend();
             }
         }
-        Draw.z(z+0.1f);
-        super.draw(unit, m);
+        Draw.z(z + layerOffset);
+        Draw.xscl = prev;
+        //Draw.z(z+0.1f);
+        if(shadow > 0){
+            Drawf.shadow(wx, wy, shadow);
+        }
 
 
+        if(parts.size > 0){
+            DrawPart.params.set(mount.warmup, mount.reload / reload, mount.smoothReload, mount.heat, mount.recoil, mount.charge, wx, wy, weaponRotation + 90);
+            DrawPart.params.sideMultiplier = flipSprite ? -1 : 1;
 
+            for(int i = 0; i < parts.size; i++){
+                var part = parts.get(i);
+                DrawPart.params.setRecoil(part.recoilIndex >= 0 && mount.recoils != null ? mount.recoils[part.recoilIndex] : mount.recoil);
+                if(part.under){
+                    unit.type.applyColor(unit);
+                    part.draw(DrawPart.params);
+                }
+            }
+        }
+
+        Draw.xscl *= -Mathf.sign(flipSprite);
+
+        //fix color
+        unit.type.applyColor(unit);
+
+        if(region.found()) Draw.rect(region, wx, wy, weaponRotation);
+
+        if(cellRegion.found()){
+            Draw.color(unit.type.cellColor(unit));
+            Draw.rect(cellRegion, wx, wy, weaponRotation);
+            Draw.color();
+        }
+
+        if(heatRegion.found() && mount.heat > 0){
+            Draw.color(heatColor, mount.heat);
+            Draw.blend(Blending.additive);
+            Draw.rect(heatRegion, wx, wy, weaponRotation);
+            Draw.blend();
+            Draw.color();
+        }
+
+        Draw.xscl = prev;
+
+        if(parts.size > 0){
+            //TODO does it need an outline?
+            for(int i = 0; i < parts.size; i++){
+                var part = parts.get(i);
+                DrawPart.params.setRecoil(part.recoilIndex >= 0 && mount.recoils != null ? mount.recoils[part.recoilIndex] : mount.recoil);
+                if(!part.under){
+                    unit.type.applyColor(unit);
+                    part.draw(DrawPart.params);
+                }
+            }
+        }
+
+        Draw.xscl = 1f;
+
+        Draw.z(z);
     }
 
     public static class GatlingWeaponMount extends WeaponMount{

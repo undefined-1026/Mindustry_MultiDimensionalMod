@@ -7,6 +7,7 @@ import arc.math.Mathf;
 import arc.struct.Seq;
 import mDimension.content.MD_Items;
 import mDimension.content.MD_UnitTypes;
+import mDimension.world.blocks.MD_TemporaryUnitConstructor;
 import mDimension.world.blocks.payload.*;
 import mindustry.content.Items;
 import mindustry.entities.Effect;
@@ -194,6 +195,14 @@ public class MD_Payloads {
 //            addUpgrade(MD_UnitTypes.shimmer, MD_UnitTypes.firefly,35*60f);
 //            addUpgrade(MD_UnitTypes.mouse, MD_UnitTypes.coyote,40*60f);
 //        }};
+        edge_parking = new MD_TemporaryUnitConstructor("edge-parking"){{
+            requirements(Category.effect,with(Items.silicon,250,MD_Items.germanium,300,MD_Items.light_ceramic,120,MD_Items.al_alloy,200));
+            size=3;
+            buildTime = 30*60f;
+            health = 1200;
+            buildCostMultiplier = 2.5f;
+            unitType = MD_UnitTypes.edge;
+        }};
         //endregion
     }
 }

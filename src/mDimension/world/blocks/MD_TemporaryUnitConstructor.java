@@ -5,16 +5,23 @@ import arc.graphics.Blending;
 import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.TextureRegion;
 import arc.math.Mathf;
+import arc.util.Strings;
+import arc.util.io.Reads;
+import arc.util.io.Writes;
 import mindustry.Vars;
 import mindustry.content.Fx;
 import mindustry.content.UnitTypes;
 import mindustry.gen.*;
 import mindustry.graphics.Drawf;
 import mindustry.graphics.Layer;
+import mindustry.graphics.Pal;
 import mindustry.type.UnitType;
+import mindustry.ui.Bar;
 import mindustry.world.Block;
 import mindustry.world.blocks.storage.CoreBlock;
 import mindustry.world.meta.BlockGroup;
+import mindustry.world.meta.Stat;
+import mindustry.world.meta.StatUnit;
 
 import static mindustry.Vars.*;
 
@@ -34,6 +41,24 @@ public class MD_TemporaryUnitConstructor extends Block {
         super.load();
         top = Core.atlas.find(name+"-top");
         glow = Core.atlas.find(name+"-glow");
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.productionTime,buildTime/60f, StatUnit.seconds);
+    }
+
+    @Override
+    public void setBars() {
+        super.setBars();
+        addBar("progress",b->
+                new Bar(
+                        ()->Core.bundle.format("bar.progress",(int)Math.min(100f,b.progress()*100f)),
+                        ()-> Pal.accent,
+                        b::progress
+                )
+                );
     }
 
     public class MD_TemporaryUnitConstructorBuild extends Building{
@@ -91,6 +116,18 @@ public class MD_TemporaryUnitConstructor extends Block {
             progress=0f;
         }
 
+        @Override
+        public void write(Writes w) {
+            super.write(w);
+            w.f(progress);
+        }
+
+        @Override
+        public void read(Reads r, byte revision) {
+            super.read(r, revision);
+            progress = r.f();
+        }
+
         public void requestSpawn(Player player){
             //do not try to respawn in unsupported environments at all
             if(!unitType.supportsEnv(state.rules.env)) return;
@@ -127,20 +164,16 @@ public class MD_TemporaryUnitConstructor extends Block {
         public void draw() {
             super.draw();
 
-            if(buildWarmup>0.01f){
-                Draw.draw(Layer.blockOver, () -> {
-                    Drawf.construct(this, unitType,90f, progress,buildWarmup * efficiency,time);
-                });
-            }else{
-                Draw.z(Layer.blockOver);
-                unitType.drawSoftShadow(x,y,0,1f);
-                Draw.rect(unitType.fullIcon,x,y,90f);
-            }
+            Draw.draw(Layer.blockOver, () -> {
+                Draw.alpha(progress);
+                Drawf.construct(this, unitType,0, progress,buildWarmup * efficiency,time);
+            });
             Draw.z(Layer.blockOver+0.1f);
 
             if(top.found())Draw.rect(top,x,y);
 
-            if(glow.found()) {
+            if(glow.found() && lightWarmup>0.01f){
+                Draw.alpha(lightWarmup);
                 Draw.blend(Blending.additive);
                 Draw.rect(glow, x, y, rotdeg());
                 Draw.blend();

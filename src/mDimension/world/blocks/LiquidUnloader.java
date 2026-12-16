@@ -92,7 +92,7 @@ public class LiquidUnloader extends Block {
 
             Building back = back();
             Building front = front();
-            if(sortLiquid != null&&back != null
+            if(sortLiquid != null&&back != null&&front !=null && back.liquids!=null && front.liquids!=null
             &&back.block.hasLiquids && back.liquids.get(sortLiquid)>0.1f && back.canUnload()
                     &&front.liquids.get(sortLiquid)<back.liquids.get(sortLiquid)
             && this.liquids.get(sortLiquid)<block.liquidCapacity-0.1f){

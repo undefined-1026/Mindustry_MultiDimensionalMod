@@ -5,6 +5,7 @@ import arc.graphics.Blending;
 import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.TextureRegion;
 import arc.math.Mathf;
+import arc.struct.Seq;
 import arc.util.Strings;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
@@ -47,6 +48,11 @@ public class MD_TemporaryUnitConstructor extends Block {
     public void setStats() {
         super.setStats();
         stats.add(Stat.productionTime,buildTime/60f, StatUnit.seconds);
+    }
+
+    @Override
+    protected TextureRegion[] icons() {
+        return (new Seq<TextureRegion>()).addAll(super.icons()).add(top).toArray(TextureRegion.class);
     }
 
     @Override

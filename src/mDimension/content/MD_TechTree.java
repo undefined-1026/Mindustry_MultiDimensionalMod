@@ -56,8 +56,9 @@ public class MD_TechTree {
                 });
                 node(infrared_laser,()-> {
                     node(beam_merging_prism,()->{
-                        node(diagonal_beam_merging_prism,()->{
-                            node(beam_polarizing_filter);
+                        node(diagonal_beam_merging_prism,()->{});
+                        node(beam_polarizing_filter,()->{
+                            node(beam_polarizing_prism,()->node(diagonal_beam_polarizing_prism));
                         });
                     });
                     node(bright_light_laser, Seq.with(new Research(light_ceramic)));
@@ -111,8 +112,8 @@ public class MD_TechTree {
 
 
 
-            nodeProduce(sand,()->{
-                nodeProduce(aluminium,()->{
+            nodeProduce(aluminium,()->{
+                nodeProduce(sand,()->{
                     nodeProduce(silicon,()->{
                         nodeProduce(al_alloy,()->{
                             nodeProduce(polymer);
@@ -129,8 +130,8 @@ public class MD_TechTree {
                 nodeProduce(germanium);
                 nodeProduce(graphite);
 
-                nodeProduce(ammonia,()->{
-                    nodeProduce(crystallization_oil);
+                nodeProduce(crystallization_oil,()->{
+                    nodeProduce(ammonia);
                     nodeProduce(hydrogen);
                     nodeProduce(nitrogen);
                 });
@@ -182,8 +183,9 @@ public class MD_TechTree {
                 });
 
             });
-
-            node(coreEngineering);
+            node(coreEngineering,()->{
+                node(edge_parking);
+            });
         });
     }
 

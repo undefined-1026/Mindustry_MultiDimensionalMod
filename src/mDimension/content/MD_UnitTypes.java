@@ -310,10 +310,10 @@ public class MD_UnitTypes {
                 targetSwitchInterval = 0;
                 inversion = true;
 
-                bullet = new BasicBulletType(12,25){{
+                bullet = new BasicBulletType(12,20){{
                     setDefault(this);
                     width = 7f;
-                    height = 11f;
+                    height = 13f;
                     pierce = true;
                     pierceCap = 2;
                     height = 7f;
@@ -321,10 +321,10 @@ public class MD_UnitTypes {
                     shrinkY = 0f;
                     backColor = lightningColor = trailColor = hitColor = Color.valueOf("D0C2FF");
                     trailLength = 5;
-                    trailWidth = 1.3f;
-                    lifetime = 18.66f;
+                    trailWidth = 1.7f;
+                    lifetime = 16.66f;
                     splashDamageRadius = 12f;
-                    splashDamage = 20;
+                    splashDamage = 15;
                     armorMultiplier = 0.5f;
                     lightningDamage = 10;
                     lightning = 1;
@@ -1441,6 +1441,8 @@ public class MD_UnitTypes {
                         rotateSpeed = 6f;
                         rotationLimit = 15f;
                         shootCone = 20f;
+                        inversion = true;
+                        recoil=0;
 
                         inclineRotation = -45f;
                         reload = 60/20f;

@@ -16,7 +16,7 @@ import mDimension.meta.*;
 public class MD_environment {
     public static Block
             crystallization_oil_deep,crystallization_oil,magnetic_shale_wall,magnetic_shale_stone,brownSandFloor,brownSandWall,
-    light_shale_wall,pure_light_shale_wall,darkCrystallineStoneWall,darkRedStoneWall,germaniumStone,germaniumStoneWall,
+    light_shale_wall,pure_light_shale_wall,darkCrystallineStoneWall,darkRedStoneWall,germaniumStone,germaniumStoneWall,chromiumStone,chromiumStoneWall,
             inlayMetalTiles4,darkCrystalFloor,darkCrystallineStone,darkDenseRedStone,darkRedStone,
             light_shale_floor,pure_light_shale_floor,yellow_ice,yellow_ice_wall,chlorite,chlorite_wall,yellow_ice_snow,depthTile1,depthTile2,depthTile3,depthTile4,depthTile5,
     //ore
@@ -27,7 +27,7 @@ public class MD_environment {
     //props
     darkCrystallineBoulders,
     //vent
-    dark_crystalline_stoneVent,light_stone_vent,yellow_ice_vent,dark_red_stone_vent,magnetic_shale_stone_vent;
+    dark_crystalline_stoneVent,light_stone_vent,yellow_ice_vent,dark_red_stone_vent,magnetic_shale_stone_vent,germanium_stone_vent;
     public static CacheLayer
             crystallization_deep,crystallization
     ;
@@ -46,6 +46,7 @@ public class MD_environment {
             liquidMultiplier = 1.5f;
             isLiquid = true;
         }};
+
 
         crystallization_oil = new Floor("crystallization-oil-floor"){{
             liquidMultiplier = 0.5f;
@@ -144,7 +145,6 @@ public class MD_environment {
             autotile = true;
             drawEdgeOut = false;
             drawEdgeIn = false;
-            mapColor = Color.valueOf("FFDB82");
             this.asFloor().wall = Blocks.metalWall3;
         }};
 
@@ -186,36 +186,46 @@ public class MD_environment {
 
         darkCrystalFloor = new Floor("dark-crystal-floor"){{
             variants = 4;
-            mapColor = Color.valueOf("292328");
+
         }};
 
         darkCrystallineStone = new Floor("dark-crystalline-stone"){{
             variants = 5;
-            mapColor = Color.valueOf("2E1A20");
+
         }};
 
         darkCrystallineStoneWall = new StaticWall("dark-crystalline-stone-wall"){{
             variants = 4;
             darkCrystallineStone.asFloor().wall = darkCrystalFloor.asFloor().wall = this;
-            mapColor = Color.valueOf("402C32");
+
         }};
 
         darkRedStone = new Floor("dark-red-stone"){{
-            mapColor = Color.valueOf("857240");
+
             variants=4;
         }};
         darkDenseRedStone = new Floor("dark-dense-red-stone"){{
-            mapColor = Color.valueOf("8A753E");
+
             variants=4;
         }};
+        chromiumStone = new Floor("chromium-stone"){{
+            variants=4;
+        }};
+
         darkRedStoneWall = new StaticWall("dark-red-stone-wall"){{
             darkDenseRedStone.asFloor().wall = darkRedStone.asFloor().wall = this;
+            attributes.set(Attribute.sand, 0.6f);
         }};
         germaniumStone = new Floor("germanium-stone"){{
 
         }};
         germaniumStoneWall = new StaticWall("germanium-stone-wall"){{
             germaniumStone.asFloor().wall= this;
+            attributes.set(Attribute.sand, 0.6f);
+        }};
+        chromiumStoneWall = new StaticWall("chromium-stone-wall"){{
+            chromiumStone.asFloor().wall = this;
+            attributes.set(Attribute.sand, 0.6f);
         }};
         yellow_ice = new Floor("yellow-ice"){{
             variants = 3;
@@ -271,6 +281,12 @@ public class MD_environment {
 
         magnetic_shale_stone_vent = new SteamVent("magnetic-shale-stone-vent"){{
             parent = blendGroup = magnetic_shale_stone;
+            effectColor = Color.valueOf("FFE8A1").a(0.7f);
+            attributes.set(MD_Attribute.ammonia, 1f);
+        }};
+
+        germanium_stone_vent = new SteamVent("germanium-stone-vent"){{
+            parent = blendGroup = germaniumStone;
             effectColor = Color.valueOf("FFE8A1").a(0.7f);
             attributes.set(MD_Attribute.ammonia, 1f);
         }};

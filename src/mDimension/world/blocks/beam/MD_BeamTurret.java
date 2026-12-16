@@ -147,8 +147,8 @@ public class MD_BeamTurret extends Turret {
         public void updateEfficiencyMultiplier(){
             super.updateEfficiencyMultiplier();
             if(ammoType == null)return;
-            if(heatRequirement > 0){
-                efficiency *= Math.min(Math.max(beamPower*ammoType.ammoMultiplier/requiredPower, cheating() ? 1f : 0f), 1f);
+            if(requiredPower > 0){
+                efficiency *= Math.min(Math.max(beamPower/getRequiredPower(ammoType), cheating() ? 1f : 0f), 1f);
             }
         }
         @Override

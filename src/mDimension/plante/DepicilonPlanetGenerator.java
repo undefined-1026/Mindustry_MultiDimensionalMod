@@ -38,7 +38,7 @@ public class DepicilonPlanetGenerator extends PlanetGenerator {
     public Color EmissiveColor = Color.valueOf("fffaa0");
 
     {
-        seed = 1145;
+        seed = 254;
         baseSeed = 114;
         defaultLoadout = MD_Loadouts.basicDepicilon;
     }

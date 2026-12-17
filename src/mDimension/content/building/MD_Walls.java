@@ -15,7 +15,7 @@ public class MD_Walls {
     public static void load(){
         //region wall
         small_al_alloy_door = new AutoDoor("small-al-alloy-door"){{
-            requirements(Category.defense,with(MD_Items.al_alloy,6 ,Items.silicon,20));
+            requirements(Category.defense,with(MD_Items.al_alloy,6 ,Items.silicon,5));
             scaledHealth = 750f;
             armor = 7;
         }};

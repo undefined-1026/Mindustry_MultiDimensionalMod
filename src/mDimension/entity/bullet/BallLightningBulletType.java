@@ -8,20 +8,14 @@ import arc.util.Time;
 import mindustry.entities.*;
 import mindustry.entities.bullet.*;
 import mindustry.gen.*;
-import mindustry.graphics.*;
 import mindustry.content.*;
 import mindustry.type.StatusEffect;
 
 public class BallLightningBulletType extends BasicBulletType {
-    // 电弧范围
     public float shockRange = 60f;
-    // 单次电弧伤害
     public float shockDamage = 20f;
-    // 总电击次数
-    public int shockAmount = 5;
-    // 电弧冷却时间
+    public int totalShockAmount = 5;
     public float shockCooldown = 10f;
-    // 电弧颜色
     public int shockLimit = 3;
 
     public int maxRemaining = 6;
@@ -112,7 +106,7 @@ public class BallLightningBulletType extends BasicBulletType {
                 targets.add(build);
             }
         });
-        int remainingStrikes = shockAmount;
+        int remainingStrikes = totalShockAmount;
         // 如果有敌人，循环电击直到消耗完所有次数
         if (targets.size > 0) {
             shocksMap.clear();

@@ -15,7 +15,9 @@ import mDimension.meta.*;
 
 public class MD_environment {
     public static Block
-            crystallization_oil_deep,crystallization_oil,magnetic_shale_wall,magnetic_shale_stone,brownSandFloor,brownSandWall,
+            crystallization_oil_deep,crystallization_oil,crystallization_oil_chromium_stone,
+
+            magnetic_shale_wall,magnetic_shale_stone,brownSandFloor,brownSandWall,
     light_shale_wall,pure_light_shale_wall,darkCrystallineStoneWall,darkRedStoneWall,germaniumStone,germaniumStoneWall,chromiumStone,chromiumStoneWall,
             inlayMetalTiles4,darkCrystalFloor,darkCrystallineStone,darkDenseRedStone,darkRedStone,
             light_shale_floor,pure_light_shale_floor,yellow_ice,yellow_ice_wall,chlorite,chlorite_wall,yellow_ice_snow,depthTile1,depthTile2,depthTile3,depthTile4,depthTile5,
@@ -63,7 +65,21 @@ public class MD_environment {
             isLiquid = true;
 
         }};
+        crystallization_oil_chromium_stone = new Floor("crystallization-oil-chromium-stone"){{
+            liquidMultiplier = 0.5f;
+            variants = 4;
+            liquidDrop = MD_Liquids.crystallization_oil;
+            cacheLayer = crystallization_deep;
+            supportsOverlay = true;
+            overlayAlpha = 0.6f;
+            drownTime = 0;
+            status = StatusEffects.tarred;
+            statusDuration = 150f;
+            speedMultiplier = 0.9f;
+            liquidMultiplier = 1f;
+            isLiquid = true;
 
+        }};
         brownSandFloor = new Floor("brown-sand-floor"){{
             itemDrop = Items.sand;
             attributes.set(Attribute.oil,1.2f);

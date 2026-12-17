@@ -6,7 +6,7 @@ import mindustry.world.meta.StatCat;
 public class MD_Stat {
     public static Stat
             percentageDamage,percentageReply,armorAdditional,armorMultiplier,percentageShieldDamage,overdrive,maxEffectThreshold,recipes
-            ,energyLevel,mintomaxreload,loadingammospeed,overheatspeed;
+            ,energyLevel,mintomaxreload,loadingammospeed,overheatspeed,bulletchance;
     public static void load(){
         percentageDamage = new Stat("percentageDamage");
         percentageReply = new Stat("percentageReply");
@@ -20,6 +20,7 @@ public class MD_Stat {
         mintomaxreload = new Stat("mintomaxreload",StatCat.function);
         loadingammospeed = new Stat("loadingammospeed",StatCat.function);
         overheatspeed = new Stat("overheatspeed",StatCat.function);
+        bulletchance = new Stat("bulletchance");
 
     }
 }

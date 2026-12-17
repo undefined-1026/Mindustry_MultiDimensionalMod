@@ -52,9 +52,12 @@ public class MD_blocks {
     ionize,crack,ejection,rays, fracture,break_water,dawn,fluffrain,polarization,
             grudge,refraction,crest,test4,test5,
     //wall
-    aluminium_wall,aluminium_wall_large,al_alloy_wall,al_alloy_wall_large,
+    small_al_alloy_door,al_alloy_door,aluminium_wall,aluminium_wall_large,al_alloy_wall,al_alloy_wall_large,light_ceramic_wall,light_ceramic_wall_large,
     //core
-    coreSteady,coreEngineering,proof_container,stack,
+    coreSteady,corePhase,coreEngineering,
+
+
+    proof_container,stack,
     //power
     internal_energy_pile,magnetic_node,large_magnetic_node,graphite_combustion_chamber,composite_combustion,
     //payload

@@ -12,7 +12,6 @@ import arc.util.Time;
 import arc.util.Tmp;
 import mDimension.ai.SeedingAI;
 import mDimension.ai.TransportAI;
-import mDimension.content.building.MD_blocks;
 import mDimension.entity.ability.AccelerateAbility;
 import mDimension.entity.ability.PatienceAbility;
 import mDimension.entity.ability.RepairBuildFieldAbility;
@@ -33,7 +32,6 @@ import mindustry.entities.abilities.ShieldRegenFieldAbility;
 import mindustry.entities.abilities.StatusFieldAbility;
 import mindustry.entities.bullet.*;
 import mindustry.entities.effect.MultiEffect;
-import mindustry.entities.part.HaloPart;
 import mindustry.entities.part.RegionPart;
 import mindustry.entities.pattern.ShootBarrel;
 import mindustry.entities.pattern.ShootHelix;
@@ -967,7 +965,7 @@ public class MD_UnitTypes {
                         bullet = new BallLightningBulletType(){{
                             shootEffect = MD_Fx.polyStarExplosion(45,4,50,6,45,false);
                             overflow = false;
-                            shockAmount = 3;
+                            totalShockAmount = 3;
                             shockLimit = 1;
                             shockCooldown = 12f;
                             shockDamage = 150f;
@@ -1326,7 +1324,7 @@ public class MD_UnitTypes {
                             fragBullet = new BallLightningBulletType(0,0){{
                                 hitColor = Pal.heal;
                                 instantDisappear = true;
-                                shockAmount = 8;
+                                totalShockAmount = 8;
                                 shockRange = 10*8f;
                                 minRemainingRange = 0.3f;
                                 maxRemainingRange = 0.8f;

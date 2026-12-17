@@ -43,7 +43,6 @@ import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.Category;
 import mindustry.type.ItemStack;
-import mindustry.type.StatusEffect;
 import mindustry.type.Weapon;
 import mindustry.type.unit.MissileUnitType;
 import mindustry.world.blocks.defense.turrets.ContinuousTurret;
@@ -695,7 +694,7 @@ public class MD_Turrets {
                         shockEffect = new MultiEffect(MD_Fx.chainLightningPro, MD_Fx.waveHitColor(12,9f,13f,1.5f,0.85f));
                         shockDamage = 80f;
                         shockRange = 160;
-                        shockAmount = 5;
+                        totalShockAmount = 5;
                         shockLimit = 3;
 
                         shockCooldown = 4.8f;

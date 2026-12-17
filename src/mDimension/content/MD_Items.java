@@ -31,7 +31,7 @@ public class MD_Items {
         }};
         chromium = new Item("chromium",Color.valueOf("C9B3D6")){{
             healthScaling = 0.8f;
-            hardness = 1;
+            hardness = 5;
             cost = 2f;
         }};
         uranium = new Item("uranium",Color.valueOf("375229")){{

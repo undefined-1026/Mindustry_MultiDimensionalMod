@@ -75,6 +75,9 @@ public class HarvestingBlock extends Block {
         public float progress = 0;
         public Tile target;
         public MechanicalArm arm = new MechanicalArm();
+        {
+            arm.init(this);
+        }
 
         @Override
         public void update() {
@@ -85,6 +88,7 @@ public class HarvestingBlock extends Block {
         @Override
         public void updateTile() {
             progress += edelta();
+            if(arm.owner != this)arm.init(this);
             while (progress>=dumpSpeed) {
                 dump();
                 progress -= dumpSpeed;
@@ -92,11 +96,6 @@ public class HarvestingBlock extends Block {
             if(!isPayload() && items.total()<block.itemCapacity)harvesting();
         }
 
-        @Override
-        public void placed() {
-            super.placed();
-            arm.init(this);
-        }
 
         void harvesting(){
             if(can(target) && target.build instanceof Crop.CorpBuild c){
@@ -173,6 +172,7 @@ public class HarvestingBlock extends Block {
             moveTo(to.worldx(),to.worldy());
         }
         public void moveTo(float tx,float ty){
+            if(owner == null)return;
             float rt = Angles.angle(x,y,tx,ty);
             float l = Mathf.dst(x,y,tx,ty);
             rotation  = len<0.01f?rt:Angles.moveToward(rotation,rt,armRotateSpeed * owner.edelta());
@@ -180,6 +180,7 @@ public class HarvestingBlock extends Block {
         }
 
         public void draw(){
+            if(owner == null)return;
             if(owner.isPayload()){
                 x = owner.x;y = owner.y;
             }

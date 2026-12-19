@@ -135,6 +135,7 @@ public class Crop extends Block {
             this.initialized = true;
             return this;
         }
+
         @Override
         public void update() {
             if ((this.timeScaleDuration -= Time.delta) <= 0.0F) {
@@ -149,7 +150,12 @@ public class Crop extends Block {
             if (this.enabled || !this.block.noUpdateDisabled) {
                 this.updateTile();
             }
-            if(!isPayload() && life<growthTime+1)life+=delta();
+            if(!isPayload() && life<growthTime+1){
+                life+=delta();
+//                if(life>growthTime){
+//                    //TODO 未修复严重的不同步问题，也许可以使用生命值？
+//                }
+            }
         }
 
         @Override

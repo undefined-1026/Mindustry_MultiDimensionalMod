@@ -1,9 +1,6 @@
 package mDimension.core;
 
-import arc.Core;
 import arc.Events;
-import arc.graphics.Color;
-import arc.graphics.Texture;
 import arc.graphics.g2d.Draw;
 import arc.graphics.gl.*;
 import arc.struct.Seq;
@@ -11,7 +8,6 @@ import arc.util.pooling.Pool;
 import mindustry.Vars;
 import mindustry.game.EventType;
 
-import static arc.Core.graphics;
 import static arc.Core.settings;
 //*参考了eu**/
 public class MDRenderer {
@@ -40,14 +36,11 @@ public class MDRenderer {
         renderer.holes.add(renderer.holePool.obtain().init(x,y,str,rad));
     }
 //Vars.renderer
-    public static Well well;
     protected MDRenderer(){
         if(!Vars.headless) {
             invBuffer = new FrameBuffer();
             invBuffer2 = new FrameBuffer();
             holeBuffer = new FrameBuffer();
-            well = new Well();
-            well.init();
             Events.run(EventType.Trigger.draw, this::renderer);
         }
     }
@@ -94,39 +87,6 @@ public class MDRenderer {
         }
 
         holes.clear();
-    }
-
-    public static class Well{
-
-        private Shader shader;
-        private FrameBuffer buffer;
-
-        private boolean capturing = false;
-
-        public void init(){
-            buffer = new FrameBuffer();
-            shader = MDShaders.well;
-            //shader.apply();
-        }
-        public void capture(){
-            if(!capturing){
-                capturing = true;
-                buffer.resize(Core.graphics.getWidth(), Core.graphics.getHeight());
-                buffer.begin(Color.clear);
-            }
-        }
-
-        public void render(){
-            if(capturing){
-                capturing = false;
-                buffer.end();
-            }
-            buffer.blit(shader);
-
-            buffer.begin();
-            Draw.rect();
-            buffer.end();
-        }
     }
     public static class Hole{
         public float x,y,strength,radius;

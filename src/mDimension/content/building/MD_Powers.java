@@ -80,6 +80,7 @@ public class MD_Powers {
             liquidCapacity = 200;
             itemCapacity = 20;
             generateEffect = Fx.none;
+
             researchCostMultiplier = 0.05f;
             ambientSoundVolume = 0.06f;
             consumeLiquids(LiquidStack.with(Liquids.hydrogen,10f/60f, MD_Liquids.crystallization_oil,36f/60f));

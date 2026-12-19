@@ -383,8 +383,8 @@ public class MD_Crafts {
             );
             consumeLiquids(LiquidStack.with(MD_Liquids.crystallization_oil, 15 / 60f, Liquids.hydrogen, 6f / 60f));
             consumePower(3f);
-            outputItem = new ItemStack(MD_Items.polymer, 1);
-            craftTime = 60f;
+            outputItem = new ItemStack(MD_Items.polymer, 2);
+            craftTime = 48;
             craftEffect = MD_Fx.craftEffect(60f, 4f, MD_Items.polymer.color, 6, new float[]{4, 4, -4, 4, -4, -4, 4, -4});
             fullOverride = this.name + "-full";
             drawer = new DrawMulti(
@@ -468,7 +468,7 @@ public class MD_Crafts {
         }};
 
         nihility_exciter = new MD_BeamLaunch("nihility-exciter") {{
-            requirements(Category.crafting, with());
+            requirements(Category.crafting,BuildVisibility.sandboxOnly, with());
             beams = new Object[]{
                     MD_beams.nihility_light,4,-4,1,0,
                     MD_beams.nihility_light,4,4,1,0,

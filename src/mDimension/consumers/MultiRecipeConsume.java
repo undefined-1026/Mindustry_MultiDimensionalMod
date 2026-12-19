@@ -16,12 +16,7 @@ public class MultiRecipeConsume extends Consume {
     public Seq<Recipe> consumeRecipe = new Seq<>();
     public Seq<Item> outItem = new Seq<>();
     public Seq<Liquid> outLiquid = new Seq<>();
-    public Seq<Liquid> inputLiquid = new Seq<>();
-    public static Recipe NullRecipe= new Recipe();
-
-    public static LiquidStack[] NullLiquidStacks = new LiquidStack[0];
-
-    public static ItemStack[] NullItemStacks = new ItemStack[0];
+    public Seq<Liquid> consumeLiquid = new Seq<>();
 
     public Item[] outItemType(){
         return outItem.toArray(Item.class);
@@ -30,7 +25,7 @@ public class MultiRecipeConsume extends Consume {
         return outLiquid.toArray(Liquid.class);
     }
     public Liquid[] inputLiquidType(){
-        return inputLiquid.toArray(Liquid.class);
+        return consumeLiquid.toArray(Liquid.class);
     }
 
     public MultiRecipeConsume(Recipe... recipe){
@@ -51,8 +46,8 @@ public class MultiRecipeConsume extends Consume {
             if(recipe.consumeLiquids!=null) {
                 for (var liquid : recipe.consumeLiquids) {
                     block.liquidFilter[liquid.liquid.id] = true;
-                    if(!inputLiquid.contains(liquid.liquid)){
-                        inputLiquid.add(liquid.liquid);
+                    if(!consumeLiquid.contains(liquid.liquid)){
+                        consumeLiquid.add(liquid.liquid);
                         //block.addLiquidBar(liquid.liquid);
                     }
                 }
@@ -123,7 +118,7 @@ public class MultiRecipeConsume extends Consume {
 
             if(itemPass&&liquidPass)return r;
         }
-        return NullRecipe;
+        return null;
     }
 
     public boolean shouldUse(ItemStack[] itemStacks,ItemModule it){
@@ -165,7 +160,7 @@ public class MultiRecipeConsume extends Consume {
     public boolean hasLiquidStackList(LiquidModule module,LiquidStack[] stacks){
         if(module == null)return true;
         for(var stack:stacks){
-            if(module.get(stack.liquid) < 0.01f){
+            if(module.get(stack.liquid) < 0.2f){
                 return false;
             }
         }

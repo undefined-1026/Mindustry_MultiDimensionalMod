@@ -95,10 +95,14 @@ public class MD_TechTree {
                 node(ionize);
                 node(rays,()->node(ejection));
             });
-            node(aluminium_wall,()->{
-                node(aluminium_wall_large,()->{
+            node(aluminium_wall,()->{node(aluminium_wall_large,()->{
                     node(al_alloy_wall,()->{
-                        node(al_alloy_wall_large);
+                        node(small_al_alloy_door,()->node(al_alloy_door));
+                        node(al_alloy_wall_large,()->{
+                            node(light_ceramic_wall,()->{
+                                node(light_ceramic_wall_large);
+                            });
+                        });
                     });
                 });
             });
@@ -178,13 +182,19 @@ public class MD_TechTree {
                             new SectorComplete(marginal_outpost),
                             new Research(ammonia_collector),
                             new Research(grudge)
-                    ));
+                    ),()->{
+                        node(roaring_peaks,Seq.with(
+                                new SectorComplete(halo_canyon),
+                                new Research(light_ceramic)
+                        ));
+                    });
 
                 });
 
             });
             node(coreEngineering,()->{
                 node(edge_parking);
+                node(corePhase);
             });
         });
     }

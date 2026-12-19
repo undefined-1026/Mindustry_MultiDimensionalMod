@@ -75,7 +75,7 @@ public class MD_Powers {
         composite_combustion = new ConsumeGenerator("composite-combustion"){{
             requirements(Category.power, with(MD_Items.al_alloy, 120, Items.graphite,200,Items.silicon,150, MD_Items.polymer,120));
             powerProduction = 1800/60f;
-            itemDuration = 300f;
+            itemDuration = 50;
             size = 4;
             liquidCapacity = 200;
             itemCapacity = 20;
@@ -83,7 +83,7 @@ public class MD_Powers {
             researchCostMultiplier = 0.05f;
             ambientSoundVolume = 0.06f;
             consumeLiquids(LiquidStack.with(Liquids.hydrogen,10f/60f, MD_Liquids.crystallization_oil,36f/60f));
-            consumeItems(with(MD_Items.polymer,4));
+            consumeItems(with(MD_Items.polymer,2));
             drawer = new DrawMulti(
                     new DrawRegion("-bottom"),
                     new DrawLiquidTile(MD_Liquids.crystallization_oil,3f),

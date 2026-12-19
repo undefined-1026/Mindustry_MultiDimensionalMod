@@ -21,12 +21,12 @@ public class MD_LiquidBuilds {
     public static void load(){
         //region liquid
         siphon_pump = new DirectionalPump("siphon-pump"){{
-            requirements(Category.liquid,with(Items.silicon,30, MD_Items.aluminium,50));
+            requirements(Category.liquid,with(Items.graphite,30, MD_Items.aluminium,50));
             pumpAmount = 15/60f;
             liquidCapacity = 120f;
             size = 2;
             consumePower(80/60f);
-            researchCost = with(Items.silicon,300, MD_Items.aluminium,500);
+            researchCost = with(Items.graphite,300, MD_Items.aluminium,500);
             drawer = new DrawMulti(
                     new DrawRegion("-bottom"),
                     new DrawPumpLiquid(),
@@ -64,13 +64,13 @@ public class MD_LiquidBuilds {
             squareSprite = false;
         }};
         directional_fluid_router = new DirectionalLiquidRouter("directional-fluid-router"){{
-            requirements(Category.liquid, with(MD_Items.germanium, 10, MD_Items.aluminium,8,Items.silicon,5));
+            requirements(Category.liquid, with(MD_Items.germanium, 10, MD_Items.aluminium,8));
             health = 250;
             liquidCapacity = 150f;
             squareSprite = false;
         }};
         fluid_junction = new BlendLiquidJunction("fluid-junction"){{
-            requirements(Category.liquid, with(MD_Items.aluminium,5,Items.silicon,3));
+            requirements(Category.liquid, with(MD_Items.germanium,5,MD_Items.aluminium,3));
             health = 200;
             solid = false;
         }};

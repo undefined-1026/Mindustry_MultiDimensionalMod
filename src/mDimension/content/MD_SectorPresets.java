@@ -27,9 +27,9 @@ public class MD_SectorPresets {
             captureWave = 35;
         }};
 
-        //roaring_peaks = new MD_SectorPreset("roaring-peaks",MD_Planets.depicilon,1){{
-        //    difficulty = 7;
-        //}};
+        roaring_peaks = new MD_SectorPreset("roaring-peaks",MD_Planets.depicilon,1){{
+            difficulty = 4;
+        }};
 
 //        crystallization_oil_rift = new MD_SectorPreset("crystallization-oil-rift", MD_Planets.depicilon,171){{
 //            difficulty = 4;

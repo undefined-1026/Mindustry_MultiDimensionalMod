@@ -107,6 +107,7 @@ public class MultiRecipeCrafter extends GenericCrafter {
         public MultiRecipeConsume.Recipe recipe;
         @Override
         public void craft(){
+            if(recipe==null)return;
           //  recipes.trigger(this);
             if(recipe.outputItems != null){
                 for(var output : recipe.outputItems){
@@ -124,6 +125,7 @@ public class MultiRecipeCrafter extends GenericCrafter {
 
         @Override
         public void consume() {
+            if(recipe==null)return;
             ItemStack[]items = recipe.consumeItems;
             if(items == null)return;
             for(var stack : items){
@@ -170,23 +172,22 @@ public class MultiRecipeCrafter extends GenericCrafter {
         @Override
         public void updateTile(){
             recipe = recipes.getConsumeRecipe(this);
-            if(efficiency > 0){
+            if(efficiency > 0 && recipe!=null){
                 progress += getProgressIncrease(craftTime);
                 warmup = Mathf.approachDelta(warmup, warmupTarget(), warmupSpeed);
 
-                if(recipe != null) {
-                    //continuously output based on efficiency
-                    if (recipe.outputLiquids !=null) {
-                        float inc = getProgressIncrease(1f);
-                        for (var output : recipe.outputLiquids) {
-                            handleLiquid(this, output.liquid, Math.min(output.amount * inc, liquidCapacity - liquids.get(output.liquid)));
-                        }
-                    }
-
-                    if (wasVisible && Mathf.chanceDelta(updateEffectChance)) {
-                        updateEffect.at(x + Mathf.range(size * updateEffectSpread), y + Mathf.range(size * updateEffectSpread));
+                //continuously output based on efficiency
+                if (recipe.outputLiquids !=null) {
+                    float inc = getProgressIncrease(1f);
+                    for (var output : recipe.outputLiquids) {
+                        handleLiquid(this, output.liquid, Math.min(output.amount * inc, liquidCapacity - liquids.get(output.liquid)));
                     }
                 }
+
+                if (wasVisible && Mathf.chanceDelta(updateEffectChance)) {
+                    updateEffect.at(x + Mathf.range(size * updateEffectSpread), y + Mathf.range(size * updateEffectSpread));
+                }
+
             }else{
                 warmup = Mathf.approachDelta(warmup, 0f, warmupSpeed);
             }

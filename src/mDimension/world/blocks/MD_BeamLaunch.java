@@ -1,6 +1,8 @@
 package mDimension.world.blocks;
 
 import arc.graphics.Color;
+import arc.struct.ObjectFloatMap;
+import arc.struct.ObjectSet;
 import arc.util.Tmp;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
@@ -90,9 +92,13 @@ public class MD_BeamLaunch extends GenericCrafter implements Slant{
     @Override
     public void setStats() {
         super.setStats();
+        ObjectSet<Beam> set = new ObjectSet<>();
         stats.add(Stat.output,t->{
             for (int i = 0; i < beams.length; i+=5) {
-                t.add(MD_StatValues.BeamStack((Beam) beams[i],beamPower)).row();
+                if(set.contains((Beam)beams[i]))continue;
+                t.row();
+                t.add(MD_StatValues.BeamStack((Beam) beams[i],beamPower));
+                set.add((Beam) beams[i]);
             }
         });
     }

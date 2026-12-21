@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import mDimension.content.MD_Fx;
 import mDimension.content.MD_Items;
@@ -7,11 +7,11 @@ import mDimension.entity.bullet.BallLightningBulletType;
 import mDimension.world.blocks.DumpStorageBlock;
 import mDimension.world.blocks.MD_TurretCoreBlock;
 import mDimension.world.blocks.MD_SpawnUnitCoreBlock;
+import mindustry.Vars;
 import mindustry.content.Fx;
 import mindustry.content.Items;
 import mindustry.entities.bullet.BasicBulletType;
 import mindustry.entities.bullet.BulletType;
-import mindustry.entities.bullet.LaserBulletType;
 import mindustry.entities.effect.MultiEffect;
 import mindustry.gen.Sounds;
 import mindustry.type.Category;
@@ -19,12 +19,13 @@ import mindustry.world.blocks.storage.StorageBlock;
 import mindustry.world.meta.BuildVisibility;
 
 import static mindustry.type.ItemStack.with;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 public class MD_Storages {
+    static BuildVisibility core = new BuildVisibility(()->BuildVisibility.coreZoneOnly.visible()||Vars.state.isCampaign());
     public static void load(){
         //region storage
         coreSteady = new MD_TurretCoreBlock("core-steady"){{
-            requirements(Category.effect, BuildVisibility.coreZoneOnly, with(Items.silicon, 1200, MD_Items.aluminium,1500,Items.graphite,1000));
+            requirements(Category.effect, core, with(Items.silicon, 1200, MD_Items.aluminium,1500,Items.graphite,1000));
             alwaysUnlocked = true;
             hasPower = true;
             conductivePower = true;
@@ -61,13 +62,14 @@ public class MD_Storages {
             size = 4;
         }};
         corePhase = new MD_TurretCoreBlock("core-phase"){{
-            requirements(Category.effect, BuildVisibility.coreZoneOnly, with(Items.silicon, 4000, MD_Items.aluminium,4000,MD_Items.al_alloy,2000,MD_Items.light_ceramic,1000));
+            requirements(Category.effect, core, with(Items.silicon, 4000, MD_Items.aluminium,4000,MD_Items.al_alloy,2000,MD_Items.light_ceramic,1000));
             hasPower = true;
             conductivePower = true;
             powerProduction = 1000.01f/60f;
             unitType =  MD_UnitTypes.primitive;
             shootSound = Sounds.shootBeamPlasma;
             shootSoundVolume = 0.6f;
+            researchCostMultiplier = 0.15f;
             ballRadius*=1.2f;
             lines = 6;
             armor = 6;
@@ -115,7 +117,7 @@ public class MD_Storages {
         }};
 
         coreEngineering = new MD_SpawnUnitCoreBlock("core-engineering"){{
-            requirements(Category.effect, BuildVisibility.coreZoneOnly, with(Items.silicon, 1200, MD_Items.aluminium,1500,MD_Items.al_alloy,500));
+            requirements(Category.effect,core, with(Items.silicon, 1200, MD_Items.aluminium,1500,MD_Items.al_alloy,500));
             conductivePower = true;
             isFirstTier = true;
             researchCostMultiplier = 0.5f;

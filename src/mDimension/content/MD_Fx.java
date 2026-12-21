@@ -9,7 +9,7 @@ import arc.math.geom.Position;
 import arc.math.geom.Vec2;
 import arc.util.Time;
 import arc.util.Tmp;
-import mDimension.content.building.MD_blocks;
+import mDimension.content.blocks.MD_blocks;
 import mDimension.core.MDRenderer;
 import mDimension.entity.EntityShield;
 import mDimension.entity.VisibleEffect;

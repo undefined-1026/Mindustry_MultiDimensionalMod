@@ -47,10 +47,10 @@ import mDimension.entity.ability.*;
 import static arc.graphics.g2d.Draw.color;
 import static arc.graphics.g2d.Lines.stroke;
 import static mDimension.content.MD_Fx.v;
-import static mDimension.content.building.MD_blocks.setDefault;
+import static mDimension.content.blocks.MD_blocks.setDefault;
 import static mindustry.Vars.tilesize;
 
-import static mDimension.content.building.MD_blocks.modname;
+import static mDimension.content.blocks.MD_blocks.modname;
 import mDimension.world.weapons.*;
 import mindustry.type.weapons.PointDefenseWeapon;
 

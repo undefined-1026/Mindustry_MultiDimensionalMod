@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import arc.graphics.Blending;
 import arc.graphics.Color;
@@ -7,7 +7,6 @@ import arc.graphics.g2d.Fill;
 import arc.graphics.g2d.Lines;
 import arc.math.Angles;
 import arc.math.Mathf;
-import arc.math.geom.Vec2;
 import arc.util.Time;
 import mDimension.consumers.ConsumeBeam;
 import mDimension.consumers.MultiRecipeConsume;
@@ -34,7 +33,7 @@ import mindustry.world.meta.BlockGroup;
 import mindustry.world.meta.BuildVisibility;
 
 import static mindustry.type.ItemStack.with;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 public class MD_Crafts {
     public static void load(){
         //region craft
@@ -213,21 +212,21 @@ public class MD_Crafts {
         helium_factory = new GenericCrafter("helium-factory") {{
             squareSprite = false;
             requirements(Category.crafting, ItemStack.with(
-                    MD_Items.aluminium, 60,
-                    Items.silicon, 40,
-                    Items.lead, 70,
-                    MD_Items.germanium, 40
+                    MD_Items.polymer,80,
+                    Items.silicon,80,
+                    MD_Items.chromium,50,
+                    MD_Items.light_ceramic,40
             ));
             health = 500;
             armor = 3;
             buildTime = 3f;
             liquidCapacity = 100f;
-            consumeLiquid(Liquids.hydrogen, 6 / 60f);
-            consume(new ConsumeBeam(5f,MD_beams.bright_light));
+            consumeLiquid(Liquids.hydrogen, 12f / 60f);
+            consume(new ConsumeBeam(15,MD_beams.bright_light));
             craftTime = 240f;
             size = 2;
 
-            outputLiquid = new LiquidStack(MD_Liquids.helium, 1.5f / 60f);
+            outputLiquid = new LiquidStack(MD_Liquids.helium, 3f / 60f);
             hasItems = true;
             hasPower = true;
             craftEffect = MD_Fx.polyWave(

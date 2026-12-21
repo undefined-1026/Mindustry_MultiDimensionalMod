@@ -211,6 +211,11 @@ public class MD_UnitAssembler extends UnitAssembler {
         }
 
         @Override
+        public boolean checkSolid(Vec2 v, boolean same) {
+            return super.checkSolid(v, same) || !checkCanBuild();
+        }
+
+        @Override
         public void updateTile() {
             super.updateTile();
             invalidWarmup2 = Mathf.lerpDelta(invalidWarmup2, checkCanBuild() ? 0f : 1f, 0.1f);

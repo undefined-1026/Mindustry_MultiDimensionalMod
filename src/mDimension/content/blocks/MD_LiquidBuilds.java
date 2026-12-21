@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import mDimension.content.MD_Items;
 import mDimension.draw.DrawRotation;
@@ -16,7 +16,7 @@ import mindustry.world.draw.DrawPumpLiquid;
 import mindustry.world.draw.DrawRegion;
 
 import static mindustry.type.ItemStack.with;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 public class MD_LiquidBuilds {
     public static void load(){
         //region liquid

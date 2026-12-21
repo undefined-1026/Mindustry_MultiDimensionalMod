@@ -1,7 +1,7 @@
 package mDimension.content;
 
 import arc.graphics.Color;
-import mDimension.content.building.MD_blocks;
+import mDimension.content.blocks.MD_blocks;
 import mDimension.plante.DepicilonPlanetGenerator;
 import mDimension.world.ExtendedPlanet;
 import mindustry.game.Team;
@@ -17,7 +17,6 @@ public class MD_Planets {
     public static Planet depicilon;
     public static void load(){
         depicilon = new ExtendedPlanet("depicilon",Planets.sun,1f,3){{
-            loadPlanetData = true;
             orbitRadius = 75;
             defaultEnv = Env.terrestrial;
             defaultCore = MD_blocks.coreSteady;
@@ -25,10 +24,12 @@ public class MD_Planets {
                 r.waveTeam = Team.crux;
                 r.placeRangeCheck = false;
                 r.coreDestroyClear = true;
-
+                r.wavesSpawnAtCores = false;
                 r.env = defaultEnv;
                 r.borderDarkness = false;
             };
+            clearSectorOnLose = true;
+            campaignRuleDefaults.rtsAI = true;
             generator = new DepicilonPlanetGenerator();
             meshLoader = () -> new HexMesh(this, 6);
             cloudMeshLoader = () -> new MultiMesh(

@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 import mDimension.content.MD_Items;
 import mDimension.world.blocks.*;
 import mindustry.Vars;
@@ -10,7 +10,7 @@ import mindustry.world.blocks.distribution.Junction;
 import mindustry.world.blocks.distribution.OverflowGate;
 import mindustry.world.meta.BuildVisibility;
 
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 import static mindustry.type.ItemStack.with;
 
 public class MD_Distributions {

@@ -5,7 +5,7 @@ import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.TextureRegion;
 import arc.math.Mathf;
 import arc.util.Eachable;
-import mDimension.content.building.MD_blocks;
+import mDimension.content.blocks.MD_blocks;
 import mindustry.entities.units.BuildPlan;
 import mindustry.type.Item;
 import mindustry.world.blocks.distribution.Sorter;

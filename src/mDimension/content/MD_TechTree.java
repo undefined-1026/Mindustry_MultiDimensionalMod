@@ -4,26 +4,25 @@ import arc.struct.Seq;
 
 import static mDimension.content.MD_Items.*;
 import static mDimension.content.MD_Liquids.*;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 import static mDimension.content.MD_UnitTypes.*;
 import static mDimension.content.MD_SectorPresets.*;
 import static mindustry.content.Items.*;
 import static mindustry.content.Liquids.*;
 import static mindustry.game.Objectives.*;
-
-import mDimension.content.building.MD_blocks;
+import static mindustry.content.TechTree.*;
+import mDimension.content.blocks.MD_blocks;
 import mindustry.content.TechTree;
 import mindustry.ctype.UnlockableContent;
 import mindustry.game.Objectives;
 import mindustry.type.ItemStack;
-import mindustry.type.SectorPreset;
 
 
 public class MD_TechTree {
-    private static TechTree.TechNode context = null;
-    public static Seq<TechTree.TechNode> all = new Seq<>();
-    public static Seq<TechTree.TechNode> roots = new Seq<>();
-
+//    private static TechTree.TechNode context = null;
+//    public static Seq<TechTree.TechNode> all = new Seq<>();
+//    public static Seq<TechTree.TechNode> roots = new Seq<>();
+//
 
 
     public static void load(){
@@ -45,7 +44,7 @@ public class MD_TechTree {
                 });
                 node(proof_container,()->{
                     node(stack);
-                    node(moving_node,Seq.with(new Objectives.SectorComplete(marginal_outpost)));
+                    nodee(moving_node,Seq.with(new Objectives.SectorComplete(marginal_outpost)));
                 });
             });
             node(silicon_reaction_furnace,()->{
@@ -61,9 +60,9 @@ public class MD_TechTree {
                             node(beam_polarizing_prism,()->node(diagonal_beam_polarizing_prism));
                         });
                     });
-                    node(bright_light_laser, Seq.with(new Research(light_ceramic)));
+                    nodee(bright_light_laser, Seq.with(new Research(light_ceramic)));
                     node(light_ceramic_wrapper,()->{
-
+                        node(helium_factory);
                     });
                 });
 
@@ -85,12 +84,14 @@ public class MD_TechTree {
                 });
                 node(electric_impact_drill);
                 node(beam_bore,()->{
-                    node(ammonia_collector,Seq.with(new OnSector(marginal_outpost)));
+                    nodee(ammonia_collector,Seq.with(new OnSector(marginal_outpost)));
                 });
             });
             node(crack,()->{
                 node(fracture,()->{
-                    node(grudge,Seq.with(new Objectives.OnSector(marginal_outpost)));
+                    node(grudge,Seq.with(new Objectives.OnSector(marginal_outpost)),()->{
+                        node(refraction);
+                    });
                 });
                 node(ionize);
                 node(rays,()->node(ejection));
@@ -154,21 +155,21 @@ public class MD_TechTree {
 
                 node(captive,ItemStack.with(),()->{
                     node(zircon,ItemStack.with(silicon,2000,al_alloy,2000),()->{
-                        node(sin,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,6000),Seq.with(new Research(sharpen_assembler_module)),()->{});
+                        node(sin,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,2000),Seq.with(new Research(sharpen_assembler_module)),()->{});
                     });
                     node(mouse,ItemStack.with(silicon,2500,germanium,2500,graphite,2500),()->{
                         node(coyote,()->{
-                            node(adjudge,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,6000),Seq.with(new Research(sharpen_assembler_module)),()->{});
+                            node(adjudge,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,2000),Seq.with(new Research(sharpen_assembler_module)),()->{});
                         });
                     });
                 });
                 node(shimmer,ItemStack.with(polymer,50,silicon,100),()->{
                     node(firefly,ItemStack.with(polymer,1200,silicon,1200,al_alloy,1200),()->{
-                        node(pyrolume,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,6000),Seq.with(new Research(sharpen_assembler_module)),()->{});
+                        node(pyrolume,ItemStack.with(silicon,10000,al_alloy,8000,light_ceramic,6000,chromium,2000),Seq.with(new Research(sharpen_assembler_module)),()->{});
                     });
                 });
                 node(eigen_unit_assembler);
-                node(sharpen_assembler_module,Seq.with(new Research(chromium)),()->{
+                node(sharpen_assembler_module,Seq.with(new Research(chromium),new Research(helium_factory)),()->{
 
                 });
             });
@@ -183,7 +184,7 @@ public class MD_TechTree {
                             new Research(ammonia_collector),
                             new Research(grudge)
                     ),()->{
-                        node(roaring_peaks,Seq.with(
+                        nodee(roaring_peaks,Seq.with(
                                 new SectorComplete(halo_canyon),
                                 new Research(light_ceramic)
                         ));
@@ -199,69 +200,73 @@ public class MD_TechTree {
         });
     }
 
-    public static void addToNext(UnlockableContent content,Runnable run){
-        context = TechTree.all.find(t->t.content == content);
-        run.run();
-    }
-
-    public static TechTree.TechNode nodeRoot(String name, UnlockableContent content, Runnable children){
-        return nodeRoot(name, content, false, children);
-    }
-
-    public static TechTree.TechNode nodeRoot(String name, UnlockableContent content, boolean requireUnlock, Runnable children){
-        var root = node(content, content.researchRequirements(), children);
-        root.name = name;
-        root.requiresUnlock = requireUnlock;
-        roots.add(root);
-        return root;
-    }
-    public static TechTree.TechNode node(UnlockableContent content,Seq<Objectives.Objective>objectives){
-        return node(content, content.researchRequirements(),objectives,()->{});
-    }
-    public static TechTree.TechNode node(UnlockableContent content, Runnable children){
-        return node(content, content.researchRequirements(), children);
-    }
-
-    public static TechTree.TechNode node(UnlockableContent content, ItemStack[] requirements, Runnable children){
-        return node(content, requirements, null, children);
-    }
-
-    public static TechTree.TechNode node(UnlockableContent content, ItemStack[] requirements, Seq<Objectives.Objective> objectives, Runnable children){
-        TechTree.TechNode node = new TechTree.TechNode(context, content, requirements);
-        if(objectives != null){
-            node.objectives.addAll(objectives);
-        }
-
-        //insert missing sector parent dependencies
-        if(context != null && context.content instanceof SectorPreset preset && !node.objectives.contains(o -> o instanceof Objectives.SectorComplete sc && sc.preset == preset)){
-            node.objectives.insert(0, new Objectives.SectorComplete(preset));
-        }
-
-        TechTree.TechNode prev = context;
-        context = node;
-        children.run();
-        context = prev;
-
-        return node;
-    }
-
-    public static TechTree.TechNode node(UnlockableContent content, Seq<Objectives.Objective> objectives, Runnable children){
-        return node(content, content.researchRequirements(), objectives, children);
-    }
-
-    public static TechTree.TechNode node(UnlockableContent block){
-        return node(block, () -> {});
-    }
-
+//    public static void addToNext(UnlockableContent content,Runnable run){
+//        context = TechTree.all.find(t->t.content == content);
+//        run.run();
+//    }
+//
+//    public static TechTree.TechNode nodeRoot(String name, UnlockableContent content, Runnable children){
+//        return nodeRoot(name, content, false, children);
+//    }
+//
+//    public static TechTree.TechNode nodeRoot(String name, UnlockableContent content, boolean requireUnlock, Runnable children){
+//        var root = node(content, content.researchRequirements(), children);
+//        root.name = name;
+//        root.requiresUnlock = requireUnlock;
+//        roots.add(root);
+//        return root;
+//    }
+//    public static TechTree.TechNode node(UnlockableContent content,Seq<Objectives.Objective>objectives){
+//        return node(content, content.researchRequirements(),objectives,()->{});
+//    }
+//    public static TechTree.TechNode node(UnlockableContent content, Runnable children){
+//        return node(content, content.researchRequirements(), children);
+//    }
+//
+//    public static TechTree.TechNode node(UnlockableContent content, ItemStack[] requirements, Runnable children){
+//        return node(content, requirements, null, children);
+//    }
+//
+//    public static TechTree.TechNode node(UnlockableContent content, ItemStack[] requirements, Seq<Objectives.Objective> objectives, Runnable children){
+//        TechTree.TechNode node = new TechTree.TechNode(context, content, requirements);
+//        if(objectives != null){
+//            node.objectives.addAll(objectives);
+//        }
+//
+//        //insert missing sector parent dependencies
+//        if(context != null && context.content instanceof SectorPreset preset && !node.objectives.contains(o -> o instanceof Objectives.SectorComplete sc && sc.preset == preset)){
+//            node.objectives.insert(0, new Objectives.SectorComplete(preset));
+//        }
+//
+//        TechTree.TechNode prev = context;
+//        context = node;
+//        children.run();
+//        context = prev;
+//
+//        return node;
+//    }
+//
+//    public static TechTree.TechNode node(UnlockableContent content, Seq<Objectives.Objective> objectives, Runnable children){
+//        return node(content, content.researchRequirements(), objectives, children);
+//    }
+//
+//    public static TechTree.TechNode node(UnlockableContent block){
+//        return node(block, () -> {});
+//    }
+//
     public static TechTree.TechNode nodeProduce(UnlockableContent content, Seq<Objectives.Objective> objectives, Runnable children){
-        return node(content, content.researchRequirements(), objectives.add(new Objectives.Produce(content)), children);
+        return TechTree.node(content, content.researchRequirements(), objectives.add(new Objectives.Produce(content)), children);
     }
-
+//
     public static TechTree.TechNode nodeProduce(UnlockableContent content, Runnable children){
-        return nodeProduce(content, new Seq<>(), children);
+        return TechTree.nodeProduce(content, new Seq<>(), children);
+    }
+//
+    public static TechTree.TechNode nodeProduce(UnlockableContent content){
+        return TechTree.nodeProduce(content, new Seq<>(),()->{});
+    }
+    public static TechNode nodee(UnlockableContent content, Seq<Objective> objectives){
+        return TechTree.node(content, content.researchRequirements(), objectives,()->{});
     }
 
-    public static TechTree.TechNode nodeProduce(UnlockableContent content){
-        return nodeProduce(content, new Seq<>(),()->{});
-    }
 }

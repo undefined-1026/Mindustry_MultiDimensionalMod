@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 import mDimension.consumers.ConsumeBeamBoost;
 import mDimension.content.MD_Fx;
 import mDimension.content.MD_Items;
@@ -27,7 +27,7 @@ import mindustry.world.meta.Attribute;
 import mindustry.world.meta.BlockGroup;
 import mindustry.world.meta.Env;
 
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 import static mindustry.type.ItemStack.with;
 
 public class MD_Drills {

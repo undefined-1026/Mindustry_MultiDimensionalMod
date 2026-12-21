@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import mDimension.content.MD_Items;
 import mDimension.content.MD_Liquids;
@@ -15,7 +15,7 @@ import mindustry.world.blocks.power.PowerNode;
 import mindustry.world.draw.*;
 
 import static mindustry.type.ItemStack.with;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 public class MD_Powers {
     public static void load(){
         //region power

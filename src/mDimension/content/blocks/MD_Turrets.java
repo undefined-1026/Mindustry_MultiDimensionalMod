@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 import arc.Core;
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
@@ -55,7 +55,7 @@ import mindustry.world.meta.BuildVisibility;
 
 import static arc.graphics.g2d.Draw.color;
 import static arc.graphics.g2d.Lines.stroke;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 import static mindustry.Vars.world;
 import static mindustry.type.ItemStack.with;
 
@@ -370,6 +370,7 @@ public class MD_Turrets {
                     }}
             );
             //endregion
+            ammoPerShot = 3;
             shoot.shots = 3;
             shoot.shotDelay = 0;
             inaccuracy = 8;
@@ -576,7 +577,7 @@ public class MD_Turrets {
             hideDatabase = true;
             scaledHealth = 250;
 
-            requirements(Category.turret, with(MD_Items.al_alloy, 120, MD_Items.polymorphic_crystal, 50, Items.phaseFabric, 80, Items.silicon, 150));
+            requirements(Category.turret,BuildVisibility.sandboxOnly, with(MD_Items.al_alloy, 120, MD_Items.polymorphic_crystal, 50, Items.phaseFabric, 80, Items.silicon, 150));
             ammo(
                     Items.phaseFabric, new BallLightningBulletType(7f, 20f,"mine-bullet") {{
                         shrinkX= shrinkY = 0;
@@ -1194,7 +1195,7 @@ public class MD_Turrets {
         }};
         refraction = new MD_BeamTurret("refraction"){{
             outlineColor = MDPal.outlineTurret;
-            requirements(Category.turret,with(MD_Items.light_ceramic,220,MD_Items.germanium,350,MD_Items.ti_alloy,200,Items.silicon,300));
+            requirements(Category.turret,with(MD_Items.light_ceramic,220,MD_Items.germanium,350,MD_Items.chromium,200,Items.silicon,300));
             scaledHealth = 250;
             enableDrawStatus = true;
             size = 4;

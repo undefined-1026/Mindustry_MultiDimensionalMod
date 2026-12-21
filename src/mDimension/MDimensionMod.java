@@ -2,7 +2,7 @@ package mDimension;
 import arc.Core;
 import arc.Events;
 import arc.util.Time;
-import mDimension.content.building.MD_blocks;
+import mDimension.content.blocks.MD_blocks;
 import mDimension.core.MDRenderer;
 import mDimension.core.MDShaders;
 import mDimension.meta.MD_Stat;

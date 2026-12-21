@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import arc.func.Cons2;
 import arc.graphics.Color;

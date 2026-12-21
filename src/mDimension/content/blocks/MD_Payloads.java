@@ -1,4 +1,4 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
@@ -6,12 +6,14 @@ import arc.graphics.g2d.Lines;
 import arc.math.Mathf;
 import arc.struct.Seq;
 import mDimension.content.MD_Items;
+import mDimension.content.MD_Liquids;
 import mDimension.content.MD_UnitTypes;
 import mDimension.world.blocks.MD_TemporaryUnitConstructor;
 import mDimension.world.blocks.payload.*;
 import mindustry.content.Items;
 import mindustry.entities.Effect;
 import mindustry.type.Category;
+import mindustry.type.LiquidStack;
 import mindustry.type.PayloadStack;
 import mindustry.type.UnitType;
 import mindustry.world.blocks.payloads.Constructor;
@@ -19,7 +21,7 @@ import mindustry.world.blocks.units.UnitFactory;
 import mindustry.world.meta.BuildVisibility;
 
 import static mindustry.type.ItemStack.with;
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 public class MD_Payloads {
     public static void load(){
         //region payload
@@ -143,12 +145,15 @@ public class MD_Payloads {
                     setTier(1
                             ,new AssemblerUnitPlan(MD_UnitTypes.sin, 60f * 48, PayloadStack.list(MD_UnitTypes.captive,4)){{
                                 itemReq = with(MD_Items.light_ceramic,30,MD_Items.chromium,100);
+                                liquidReq = LiquidStack.with(MD_Liquids.helium,6/60f);
                             }},
                             new AssemblerUnitPlan(MD_UnitTypes.adjudge, 60f * 40, PayloadStack.list(MD_UnitTypes.mouse,3)){{
                                 itemReq = with(MD_Items.light_ceramic,60,MD_Items.chromium,120);
+                                liquidReq = LiquidStack.with(MD_Liquids.helium,6/60f);
                             }},
                             new AssemblerUnitPlan(MD_UnitTypes.pyrolume, 60f * 45, PayloadStack.list(MD_UnitTypes.shimmer,3)){{
                                 itemReq = with(MD_Items.light_ceramic,40,MD_Items.chromium,80);
+                                liquidReq = LiquidStack.with(MD_Liquids.helium,6/60f);
                             }})
 
             );

@@ -1,6 +1,7 @@
 package mDimension.content;
 
 import arc.Core;
+import mindustry.game.Team;
 import mindustry.gen.Icon;
 import mindustry.graphics.MultiPacker;
 import mindustry.type.Planet;
@@ -29,6 +30,7 @@ public class MD_SectorPresets {
 
         roaring_peaks = new MD_SectorPreset("roaring-peaks",MD_Planets.depicilon,1){{
             difficulty = 4;
+
         }};
 
 //        crystallization_oil_rift = new MD_SectorPreset("crystallization-oil-rift", MD_Planets.depicilon,171){{

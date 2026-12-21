@@ -79,19 +79,28 @@ public class MD_ConstraintItemTurret extends ItemTurret {
 
         @Override
         public boolean acceptItem(Building source, Item item) {
-            if(super.acceptItem(source, item) && loadProgress>=loadingAmmoTime){
-                loadProgress%= loadingAmmoTime;
-                return true;
-            }else{
-                return false;
+            return super.acceptItem(source, item) && loadProgress >= loadingAmmoTime;
+        }
+
+        @Override
+        public void handleItem(Building source, Item item) {
+            super.handleItem(source, item);
+            if(source!=null){
+                loadProgress%=loadingAmmoTime;
             }
+        }
+
+        @Override
+        public void handleStack(Item item, int amount, Teamc source) {
+            super.handleStack(item, amount, source);
+            loadProgress%=loadingAmmoTime;
         }
 
         @Override
         public int acceptStack(Item item, int amount, Teamc source){
             BulletType type = ammoTypes.get(item);
 
-            if(type == null) return 0;
+            if(type == null || loadProgress<loadingAmmoTime) return 0;
 
             return Math.min((int)((maxAmmo - totalAmmo) / ammoTypes.get(item).ammoMultiplier), 1);
         }

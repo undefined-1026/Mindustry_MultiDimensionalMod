@@ -1,14 +1,13 @@
-package mDimension.content.building;
+package mDimension.content.blocks;
 import mDimension.content.MD_Items;
 import mDimension.entity.bullet.RefractedLaserBulletType;
 import mDimension.world.blocks.MD_Wall;
 import mindustry.content.Items;
 import mindustry.type.Category;
 import mindustry.world.blocks.defense.AutoDoor;
-import mindustry.world.blocks.defense.Door;
 import mindustry.world.blocks.defense.Wall;
 
-import static mDimension.content.building.MD_blocks.*;
+import static mDimension.content.blocks.MD_blocks.*;
 import static mindustry.type.ItemStack.with;
 
 public class MD_Walls {
